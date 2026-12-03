@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183d2b"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>SORO METS</title>
+</head>
+<body>
+<header><div class="brand"><div class="tree">♣</div><div><h1>SORO METS</h1><small>MINU METSADE HALDUS</small></div></div><span class="local">● Kohalik salvestus</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">METSAHALDUSKESKUS</p><h2>Minu metsad,<br>ühes kohas.</h2><p>Halda kinnistuid, puistuid ja metsatöid.</p></div><div class="hero-mark">🌲</div></section>
+<nav id="tabs">
+<button class="active" data-tab="dashboard">Ülevaade</button><button data-tab="plots">Eraldised</button><button data-tab="works">Tööd</button><button data-tab="trees">Puuliigid</button>
+</nav>
+<section id="dashboard" class="view active">
+<div class="stats"><article><b id="propertyCount">3</b><span>Kinnistut</span></article><article><b id="plotCount">10</b><span>Pello eraldise kirjet</span></article><article><b id="workCount">0</b><span>Tehtud tööd</span></article></div>
+<h3>Kinnistud</h3><div id="properties" class="cards"></div>
+<div class="notice"><b>Kaart ja Metsaregister</b><p>Kaardi alus ja ametlik Metsaregistri andmeühendus lisatakse järgmises seadistusetapis. Praegu saad hallata enda sisestatud andmeid.</p></div>
+</section>
+<section id="plots" class="view">
+<div class="section-head"><div><h3>Metsaeraldised</h3><p>Vali kinnistu ja ava eraldis.</p></div><select id="propertySelect"><option value="Pello Talu">Pello Talu</option><option value="Vahetalu">Vahetalu</option><option value="Sõrve Talu">Sõrve Talu</option></select></div>
+<div id="plotList" class="cards"></div><div class="panel"><h3>Pello talu eraldiste kaart (2020)</h3><img src="pello_eraldised_kaart.jpg" alt="Pello talu eraldiste kaart 2020" style="width:100%;border-radius:12px"><small>2020. aasta metsakorralduskava kaart. Eraldised 1–27.</small></div>
+<form id="newPlotForm" class="panel"><h3>Lisa eraldis</h3><input id="newPlotId" placeholder="Eraldise number" required><input id="newPlotDesc" placeholder="Kirjeldus"><button class="primary">Lisa eraldis</button></form>
+</section>
+<section id="works" class="view">
+<h3>Tööde register</h3><p class="muted">Kava tööd saad märkida tehtuks. Lisa ka märkus, mida tegid.</p><select id="workFilter"><option value="kõik">Kõik tööd</option><option value="planeeritud">Planeeritud</option><option value="tehtud">Tehtud</option></select><div id="workList" class="cards"></div>
+<form id="newWorkForm" class="panel"><h3>Lisa töö</h3><input id="workTitle" placeholder="Näiteks: kontrollida istikute kasvamaminekut" required><select id="workProperty"><option>Pello Talu</option><option>Vahetalu</option><option>Sõrve Talu</option></select><input id="workPlot" placeholder="Eraldise number (valikuline)"><button class="primary">Lisa planeeritud töö</button></form>
+</section>
+<section id="trees" class="view">
+<h3>Puistu koosseis</h3><p class="muted">Sinu muudetav nimekiri. 2020. aasta kava koosseis on eraldi. Lisa enda praegused tähelepanekud allpool.</p>
+<div class="panel"><label>Kinnistu</label><select id="treeProperty"><option>Pello Talu</option><option>Vahetalu</option><option>Sõrve Talu</option></select><label>Eraldis</label><select id="treePlot"></select><div id="speciesList"></div>
+<form id="speciesForm"><input id="speciesName" placeholder="Puuliik, nt kask" required><input id="speciesPct" type="number" min="0" max="100" placeholder="Osakaal %" required><button class="primary">Lisa puuliik</button></form>
+</div>
+</section>
+</main>
+<footer>SORO METS · Isiklik metsahalduse tööriist</footer>
+<dialog id="plotDialog"><form method="dialog"><button class="close">✕</button></form><div id="plotDetails"></div></dialog>
+<script src="app.js"></script>
+</body></html>

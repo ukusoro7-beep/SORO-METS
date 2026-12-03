@@ -1,0 +1,10 @@
+{
+  "name": "SORO METS",
+  "short_name": "SORO METS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#183d2b",
+  "lang": "et",
+  "icons": []
+}
